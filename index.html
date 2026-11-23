@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="img/logo.svg">
 <title>TVnator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="TVnator – der elegante IPTV-Player für deine eigene M3U- oder Xtream-Playlist. Für Fire TV, Android TV und Android.">
+<meta name="description" content="TVnator – the elegant IPTV player for your own M3U or Xtream playlist. For Fire TV, Android TV, Android and Windows.">
+<link rel="alternate" hreflang="en" href="https://tvnatorapp.github.io/">
+<link rel="alternate" hreflang="de" href="https://tvnatorapp.github.io/de/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap">
-<style>
-/* Layout: ein Fernseher bei Nacht. Schwarzer Raum, ein roter Signalstrahl (aus dem Logo) zieht sich als Leitlinie durch die Seite. */
+<style>/* Layout: ein Fernseher bei Nacht. Schwarzer Raum, ein roter Signalstrahl (aus dem Logo) zieht sich als Leitlinie durch die Seite. */
 :root{
   --bg:#05060a;        /* Bildschirm aus */
   --panel:#0d0f16;     /* Gehäuse */
@@ -167,181 +168,97 @@ footer .links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
   .hero{padding-block:44px 0}
 }
 @media (prefers-reduced-motion:reduce){.beam::after{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+/* Premium neu */
+.perk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.perk{padding:22px 20px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:18px;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 60%),var(--panel);display:grid;gap:8px;align-content:start}
+.perk b{font:700 17px/1.25 var(--display);font-stretch:106%}
+.perk small{color:var(--sub);font-size:14px;line-height:1.5}
+.perk i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);font:700 14px/1 var(--mono)}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.price{position:relative;padding:28px 22px;border:1px solid var(--line);border-radius:20px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.price .n{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.price .p{font:900 40px/1.05 var(--display);font-stretch:118%;font-variant-numeric:tabular-nums;margin-top:6px}
+.price .per{color:var(--sub);font-size:14px}
+.price .save{justify-self:start;margin-top:10px;font:700 12px/1 var(--body);padding:7px 10px;border-radius:999px;background:#1d2030}
+.price.best{border-color:var(--gold);background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 60%),var(--panel)}
+.price.best .save{background:var(--gold);color:#1b1408}
+.price .flag{position:absolute;top:-11px;left:20px;font:700 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--beam);color:#fff}
+.pay{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:28px;color:var(--sub);font-size:15px}
+.pay .chip{color:var(--fg)}
+.howbuy{margin-top:14px;color:var(--sub);font-size:15px;max-width:80ch}
+.lang{font:600 13px/1 var(--mono);letter-spacing:.08em;color:var(--sub);text-decoration:none;padding:9px 11px;border:1px solid #2d3142;border-radius:999px}
+.lang:hover{color:var(--fg)}
+.nav-r{display:flex;gap:10px;align-items:center}
+@media (max-width:1000px){.perk-grid,.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.perk-grid,.prices{grid-template-columns:minmax(0,1fr)}.nav .btn{display:none}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="img/logo.svg" alt="">TVNATOR</a>
-    <nav aria-label="Seitenbereiche">
-      <a href="#funktionen">Funktionen</a>
-      <a href="#einrichten">Einrichten</a>
-      <a href="#premium">Premium</a>
-      <a href="#fragen">Fragen</a>
-    </nav>
-    <a class="btn btn-w" href="#download">Herunterladen</a>
+    <nav aria-label="Page sections"><a href="#features">Features</a><a href="#setup">Set up</a><a href="#premium">Premium</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-r"><a class="lang" href="de/" hreflang="de" title="Deutsch">DE</a><a class="btn btn-w" href="#download">Download</a></div>
   </div>
 </header>
-
 <main id="top">
   <div class="hero">
     <div class="wrap hero-grid">
-      <p class="eyebrow">IPTV-Player für Fire TV &amp; Android</p>
-      <h1>Dein Fernsehen.<span class="thin">Deine Playlist, schön abgespielt.</span></h1>
-      <p class="hero-lead">TVnator macht aus deinem M3U-Link oder Xtream-Zugang ein Programm, das sich wie ein Streamingdienst anfühlt: Live TV mit Programmführer, Filme und Serien mit Cover, Besetzung und Trailern. Gebaut für die Fernbedienung.</p>
+      <p class="eyebrow">IPTV player for Fire TV, Android &amp; Windows</p>
+      <h1>Your TV.<span class="thin">Your playlist, beautifully played.</span></h1>
+      <p class="hero-lead">TVnator turns your M3U link or Xtream login into something that feels like a streaming service: live TV with a programme guide, movies and series with covers, cast and ratings. Built for the remote.</p>
       <div class="cta">
-        <a class="btn btn-w" href="#download">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-          Im Amazon Appstore
-        </a>
-        <a class="btn btn-o" href="#einrichten">So richtest du es ein</a>
+        <a class="btn btn-w" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Get TVnator</a>
+        <a class="btn btn-o" href="#setup">How to set it up</a>
       </div>
-      <div class="platforms"><span>Fire TV</span><span>Android TV</span><span>Handy &amp; Tablet</span><span>7 Tage alles gratis</span></div>
+      <div class="platforms"><span>Fire TV</span><span>Android TV</span><span>Phone &amp; tablet</span><span>Windows</span><span>7 days of Premium free</span></div>
     </div>
     <div class="beam" aria-hidden="true"></div>
     <div class="wrap tv-wrap">
-      <div class="tv">
-        <div class="tv-screen"><img src="img/tv-1-start.jpg" alt="TVnator Startseite auf dem Fernseher mit Filme, Serien, Live TV und Meine Liste" width="1600" height="900"></div>
-      </div>
+      <div class="tv"><div class="tv-screen"><img src="img/tv-1-start.jpg" alt="TVnator home screen on a TV with Movies, Series, Live TV and My List" width="1600" height="900"></div></div>
       <div class="tv-legs" aria-hidden="true"><i></i><i></i></div>
     </div>
   </div>
-
-  <div class="notice">
-    <div class="wrap">
-      <b>Wichtig</b>
-      <p>TVnator ist ein reiner Player. Die App enthält keine Sender, Filme oder Serien und verkauft keine Inhalte. Du brauchst eine eigene Playlist von deinem Anbieter. Zum Ausprobieren gibt es eine Test-Playlist mit frei empfangbaren, öffentlichen Sendern.</p>
-    </div>
-  </div>
-
-  <section id="funktionen">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Funktionen</p>
-        <h2>Alles, was ein guter Fernsehabend braucht.</h2>
-        <p>Keine Liste mit tausend grauen Zeilen. TVnator sortiert deine Playlist, holt Cover und Beschreibungen dazu und merkt sich, wo du aufgehört hast.</p>
-      </div>
-      <div class="feat">
-        <div><span class="k">Live TV</span><h3>Programmführer &amp; Vorschau</h3><p>Sender mit Original-Logos, Programm für die nächsten Stunden und ein kleines Vorschaubild, bevor du umschaltest.</p></div>
-        <div><span class="k">Filme &amp; Serien</span><h3>Wie im Kino-Katalog</h3><p>Cover, Inhalt, Bewertung, Besetzung und Trailer. Episoden mit echten Namen statt „Folge 7“.</p></div>
-        <div><span class="k">Weiterschauen</span><h3>Genau da, wo du warst</h3><p>Fortschritt wird gespeichert, die nächste Folge startet automatisch.</p></div>
-        <div><span class="k">Fernbedienung</span><h3>Für den Fernseher gebaut</h3><p>Jede Taste tut, was du erwartest. Schnell durch Sender und Ordner, ohne Maus und ohne Suchen.</p></div>
-        <div><span class="k">Ton &amp; Untertitel</span><h3>Mehrere Spuren</h3><p>Sprache und Untertitel direkt im Player wechseln, Tonversatz einstellbar.</p></div>
-        <div><span class="k">Privat</span><h3>Kein Konto, kein Tracking</h3><p>Keine Werbung, keine Analyse. Deine Zugangsdaten und Favoriten bleiben auf deinem Gerät.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap show">
-      <figure style="margin:0">
-        <div class="shot"><img src="img/tv-6-live.jpg" alt="Live TV mit Senderliste links und Programmführer rechts" width="1400" height="788" loading="lazy"></div>
-        <figcaption class="caption">LIVE TV · Senderliste, Programmführer, Catch-up</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="phones">
-          <div class="phone"><img src="img/phone-3-details.jpg" alt="Filmdetails auf dem Handy" width="600" height="1331" loading="lazy"></div>
-          <div class="phone"><img src="img/phone-4-live.jpg" alt="Live TV auf dem Handy" width="600" height="1331" loading="lazy"></div>
-        </div>
-        <figcaption class="caption" style="text-align:center">AUCH AUF DEM HANDY</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="einrichten" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Einrichten</p>
-        <h2>In zwei Minuten läuft der erste Sender.</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>App installieren</h3><p>Im Amazon Appstore „TVnator“ suchen und auf dem Fire TV installieren. Kein Konto nötig.</p></div>
-        <div class="step"><h3>Playlist eintragen</h3><p>Den Link oder die Zugangsdaten von deinem Anbieter eingeben. Oder bequem am Handy tippen und per Code übertragen.</p>
-          <div class="chips"><span class="chip">M3U-Link</span><span class="chip">Xtream Codes</span><span class="chip">Test-Playlist</span></div></div>
-        <div class="step"><h3>Einschalten</h3><p>TVnator lädt Sender, Filme und Serien und sortiert sie in Ordner. Danach einfach losschauen.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="premium" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Premium</p>
-        <h2>Erst ausprobieren, dann entscheiden.</h2>
-        <p>Nach der Installation sind alle Funktionen 7 Tage lang frei. Danach bleibt Live TV kostenlos.</p>
-      </div>
-      <div class="prem">
-        <div class="plan">
-          <span class="tag">Für immer kostenlos</span>
-          <h3>Live TV</h3>
-          <ul>
-            <li>Alle Sender deiner Playlist</li>
-            <li>Programmführer und Favoriten</li>
-            <li>Ton- und Untertitelwahl</li>
-          </ul>
-        </div>
-        <div class="plan gold">
-          <span class="tag">7 Tage gratis testen</span>
-          <h3>Premium</h3>
-          <ul>
-            <li>Filme und Serien mit Cover, Infos und Trailern</li>
-            <li>Weiterschauen und automatische nächste Folge</li>
-            <li>Mehrere Geräte verbinden</li>
-            <li>Alles aus Live TV</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="fragen" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Fragen</p>
-        <h2>Gut zu wissen.</h2>
-      </div>
-      <div class="faq">
-        <details open><summary>Bekomme ich mit TVnator Sender oder Filme?</summary><p>Nein. TVnator ist nur der Player. Die Inhalte kommen aus deiner eigenen Playlist, die du von deinem Anbieter bekommst. Zum Testen kannst du die eingebaute Test-Playlist mit öffentlichen Sendern nutzen.</p></details>
-        <details><summary>Was ist der Unterschied zwischen M3U und Xtream Codes?</summary><p>Ein M3U-Link ist eine Adresse, die mit http beginnt. Bei Xtream Codes bekommst du Server-Adresse, Benutzername und Passwort. Beides trägst du in TVnator unter „Quelle hinzufügen“ ein. Mit Xtream Codes gibt es meist zusätzlich Programmführer, Filme und Serien.</p></details>
-        <details><summary>Auf welchen Geräten läuft TVnator?</summary><p>Auf Amazon Fire TV (Stick, Cube, Fernseher mit Fire OS), Android TV und Android-Handys und -Tablets.</p></details>
-        <details><summary>Was passiert nach den 7 Tagen?</summary><p>Live TV funktioniert weiter, kostenlos und ohne Zeitlimit. Filme, Serien und die anderen Premium-Funktionen sind dann gesperrt, bis du Premium freischaltest.</p></details>
-        <details><summary>Werden meine Daten gespeichert oder weitergegeben?</summary><p>Nein. TVnator hat kein Konto, keine Werbung und keine Tracking-Dienste. Deine Zugangsdaten bleiben auf deinem Gerät. Wenn du die App deinstallierst, ist alles gelöscht.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <div class="final" id="download">
-    <div class="wrap">
-      <h2>Fernbedienung in die Hand.</h2>
-      <div class="dl">
-        <a class="dl-card" href="https://www.amazon.de/s?k=TVnator&amp;i=mobile-apps" target="_blank" rel="noopener"><span class="k">Fire TV · empfohlen</span><b>Amazon Appstore</b><small>Direkt auf dem Fire TV installieren, Updates automatisch.</small></a>
-        <a class="dl-card" href="https://github.com/tvnatorapp/tvnator/releases/latest/download/TVnator-Android-FireTV.apk"><span class="k">Android · APK · 7 MB</span><b>Android &amp; Android TV</b><small>Datei herunterladen und öffnen. Einmal „Installation aus unbekannten Quellen“ erlauben.</small></a>
-        <a class="dl-card" href="https://github.com/tvnatorapp/tvnator/releases/latest/download/TVnator-Windows.exe"><span class="k">Windows · EXE · 130 MB</span><b>Windows-PC</b><small>Ohne Installation starten. Bei der blauen Windows-Warnung „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</small></a>
-      </div>
-      <p class="caption">Version 1.2.9 · <a href="https://github.com/tvnatorapp/tvnator/releases" target="_blank" rel="noopener">alle Versionen</a></p>
-    </div>
-  </div>
+  <div class="notice"><div class="wrap"><b>Important</b><p>TVnator is a player only. The app contains no channels, movies or series and sells no content. You need your own playlist from your provider. A test playlist with free, publicly available channels is included for trying the app.</p></div></div>
+  <section id="features"><div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Features</p><h2>Everything a good TV night needs.</h2><p>No list of a thousand grey lines. TVnator sorts your playlist, adds covers and descriptions and keeps everything one click away.</p></div>
+    <div class="feat"><div><span class="k">Live TV</span><h3>Guide &amp; preview</h3><p>Original channel logos, the programme for the next hours and a small live preview before you switch.</p></div><div><span class="k">Movies &amp; series</span><h3>Like a real catalogue</h3><p>Covers, plot, rating and genres for every title. Episodes with real names instead of “Episode 7”.</p></div><div><span class="k">Folders</span><h3>Tidy categories</h3><p>Hide what you never watch, sort by newest, A–Z or rating, and search across everything.</p></div><div><span class="k">Remote</span><h3>Made for the TV</h3><p>Every button does what you expect. Fast through channels and folders, no mouse, no hunting.</p></div><div><span class="k">Audio &amp; subtitles</span><h3>Multiple tracks</h3><p>Switch language and subtitles right in the player.</p></div><div><span class="k">Private</span><h3>No account, no tracking</h3><p>No ads, no analytics. Your logins and favourites stay on your device.</p></div></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap show">
+    <figure style="margin:0"><div class="shot"><img src="img/tv-6-live.jpg" alt="Live TV with channel list on the left and programme guide on the right" width="1400" height="788" loading="lazy"></div><figcaption class="caption">LIVE TV · channel list, programme guide, catch-up</figcaption></figure>
+    <figure style="margin:0"><div class="phones"><div class="phone"><img src="img/phone-3-details.jpg" alt="Movie details on a phone" width="600" height="1331" loading="lazy"></div><div class="phone"><img src="img/phone-4-live.jpg" alt="Live TV on a phone" width="600" height="1331" loading="lazy"></div></div><figcaption class="caption" style="text-align:center">ALSO ON YOUR PHONE</figcaption></figure>
+  </div></section>
+  <section id="setup" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Set up</p><h2>Your first channel plays in two minutes.</h2></div>
+    <div class="steps"><div class="step"><h3>Install the app</h3><p>Search for “TVnator” in the Amazon Appstore, or download it below for Android and Windows. No account needed.</p></div><div class="step"><h3>Add your playlist</h3><p>Enter the link or login from your provider. Or type it comfortably on your phone and send it to the TV with a code.</p><div class="chips"><span class="chip">M3U link</span><span class="chip">Xtream Codes</span><span class="chip">Test playlist</span></div></div><div class="step"><h3>Switch on</h3><p>TVnator loads channels, movies and series and sorts them into folders. Then just start watching.</p></div></div>
+  </div></section>
+  <section id="premium" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Premium</p><h2>Get everything out of your playlist.</h2><p>Every new install comes with 7 days of Premium, free and without signing up. Then pick the plan that suits you, from less than a coffee a month.</p></div>
+    <div class="perk-grid"><div class="perk"><i aria-hidden="true">▶</i><b>Unlimited movies &amp; series</b><small>Keep watching your whole library after the trial, as much as you like.</small></div><div class="perk"><i aria-hidden="true">↺</i><b>Continue watching</b><small>Pick up exactly where you stopped, on any title.</small></div><div class="perk"><i aria-hidden="true">»</i><b>Auto next episode</b><small>The next episode starts by itself. Binge without touching the remote.</small></div><div class="perk"><i aria-hidden="true">♥</i><b>My List &amp; favourites</b><small>Save titles and channels and find them instantly on the home screen.</small></div><div class="perk"><i aria-hidden="true">★</i><b>Trailers, cast &amp; details</b><small>Trailers, backdrops, cast and actor pages for every movie and series.</small></div><div class="perk"><i aria-hidden="true">≡</i><b>Multiple playlists</b><small>Use several providers side by side and switch with one click.</small></div><div class="perk"><i aria-hidden="true">⌁</i><b>Connect devices</b><small>Send your playlist from phone to TV by QR code. No typing with the remote.</small></div><div class="perk"><i aria-hidden="true">◎</i><b>One key for everything</b><small>A single Premium key works on PC, Fire TV, Android TV and phone.</small></div><div class="perk"><i aria-hidden="true">∿</i><b>Audio delay</b><small>Line up picture and sound exactly when a stream is out of sync.</small></div><div class="perk"><i aria-hidden="true">✦</i><b>Every new feature</b><small>Premium gets every future update and feature, without paying again.</small></div><div class="perk"><i aria-hidden="true">⚡</i><b>Unlocks instantly</b><small>Pay in the app and Premium is active a few seconds later.</small></div><div class="perk"><i aria-hidden="true">✓</i><b>Cancel any time</b><small>Subscriptions can be cancelled in the app with one click.</small></div></div>
+    <div class="prices"><div class="price"><span class="n">Monthly</span><span class="p">€3.99</span><span class="per">per month</span></div><div class="price"><span class="n">6 months</span><span class="p">€8.99</span><span class="per">every 6 months · €1.50/month</span><span class=save>Save 62%</span></div><div class="price best"><span class=flag>Most popular</span><span class="n">Yearly</span><span class="p">€13.99</span><span class="per">per year · €1.17/month</span><span class=save>Save 71%</span></div><div class="price"><span class="n">Lifetime</span><span class="p">€21.99</span><span class="per">once · yours forever</span><span class=save>No subscription</span></div></div>
+    <div class="pay"><span>Pay securely with</span><span class="chip">Visa</span><span class="chip">Mastercard</span><span class="chip">American Express</span><span class="chip">Google Pay</span><span class="chip">Link</span><span class="chip">Bancontact</span><span class="chip">Diners · JCB · Discover · UnionPay</span></div>
+    <p class="howbuy">To buy, open TVnator, go to Settings → Premium and choose your plan. Payment is handled by Stripe. Your key appears straight away and works on all your devices.</p>
+  </div></section>
+  <section id="faq" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><p class="eyebrow">FAQ</p><h2>Good to know.</h2></div>
+    <div class="faq"><details open><summary>Do I get channels or movies with TVnator?</summary><p>No. TVnator is only the player. The content comes from your own playlist, which you get from your provider. For testing you can use the built-in test playlist with public channels.</p></details><details><summary>What is the difference between M3U and Xtream Codes?</summary><p>An M3U link is a web address starting with http. With Xtream Codes you get a server address, a username and a password. You enter either one in TVnator under “Add source”. Xtream Codes usually also includes the programme guide, movies and series.</p></details><details><summary>Which devices does TVnator run on?</summary><p>Amazon Fire TV (Stick, Cube, Fire OS TVs), Android TV, Android phones and tablets, and Windows PCs.</p></details><details><summary>What happens after the 7 days?</summary><p>The Premium features lock until you choose a plan. Your playlists and settings stay as they are, so you can continue the moment you unlock.</p></details><details><summary>Can I use one purchase on several devices?</summary><p>Yes. Your Premium key works on PC, Fire TV, Android TV and phone.</p></details><details><summary>How do I cancel a subscription?</summary><p>In TVnator under Settings → Premium → Manage / cancel subscription. Lifetime is a one-time payment with nothing to cancel.</p></details><details><summary>Is my data stored or shared?</summary><p>No. TVnator has no account, no ads and no tracking. Your logins stay on your device. Uninstalling the app deletes everything.</p></details></div>
+  </div></section>
+  <div class="final" id="download"><div class="wrap">
+    <h2>Pick up the remote.</h2>
+    <div class="dl"><a class="dl-card" href="https://www.amazon.com/s?k=TVnator&amp;i=mobile-apps" target=_blank rel=noopener><span class="k">Fire TV · recommended</span><b>Amazon Appstore</b><small>Install straight on your Fire TV, with automatic updates.</small></a><a class="dl-card" href="https://github.com/tvnatorapp/tvnator/releases/latest/download/TVnator-Android-FireTV.apk"><span class="k">Android · APK · 7 MB</span><b>Android &amp; Android TV</b><small>Download and open the file. Allow “install unknown apps” once.</small></a><a class="dl-card" href="https://github.com/tvnatorapp/tvnator/releases/latest/download/TVnator-Windows.exe"><span class="k">Windows · EXE · 130 MB</span><b>Windows PC</b><small>Runs without installing. If Windows shows a blue warning, choose “More info” and “Run anyway”.</small></a></div>
+    <p class="caption">Version 1.2.9 · <a href="https://github.com/tvnatorapp/tvnator/releases" target="_blank" rel="noopener">all versions</a></p>
+  </div></div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 TVnator</span>
-    <div class="links">
-      <a href="https://tvnatorapp.github.io/tvnator/" target="_blank" rel="noopener">Datenschutz</a>
-      <span class="mail"><span id="mail">tvnator.app@gmail.com</span><button class="copy" id="copy" type="button">Kopieren</button></span>
-    </div>
-  </div>
-</footer>
-
+<footer><div class="wrap">
+  <span>© 2026 TVnator</span>
+  <div class="links"><a href="https://tvnatorapp.github.io/tvnator/" target="_blank" rel="noopener">Privacy</a><span class="mail"><span id="mail">tvnator.app@gmail.com</span><button class="copy" id="copy" type="button">Copy</button></span></div>
+</div></footer>
 <script>
 document.getElementById('copy').addEventListener('click', function () {
-  var b = this, t = document.getElementById('mail').textContent
-  function done(msg){ b.textContent = msg; setTimeout(function(){ b.textContent = 'Kopieren' }, 1800) }
-  try {
-    navigator.clipboard.writeText(t).then(function(){ done('Kopiert') }, function(){ sel() })
-  } catch (e) { sel() }
-  function sel(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Markiert') }
+  var b = this, m = document.getElementById('mail')
+  function done(x){ b.textContent = x; setTimeout(function(){ b.textContent = 'Copy' }, 1800) }
+  function sel(){ var r = document.createRange(); r.selectNodeContents(m); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected') }
+  try { navigator.clipboard.writeText(m.textContent).then(function(){ done('Copied') }, sel) } catch (e) { sel() }
 })
 </script>
 </body>
